@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo/standard.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Midnight navy, kept quiet so the projects' own colours and pictures do the talking.
+   Mint, amber and coral are reserved: running, needs you, failed. */
+:root {
+  color-scheme: dark;
+  --radius: 8px;
+
+  --room: #141824; /* the page */
+  --rail: #0f131d; /* the navigation down the left */
+  --panel: #1c2130; /* cards and the detail sidebar */
+  --raised: #283047; /* menus, hover, selected */
+  --well: #11151f; /* fields and output, cut into a panel */
+  --line: #2c344a; /* dividers */
+  --edge: #6b769a; /* control outlines */
+  --ink: #eef1fa;
+  --soft: #a4adc8;
+
+  --iris: #4765ea; /* the main button */
+  --sky: #9db4ff; /* links, focus, selected */
+  --mint: #3fdc9a; /* running */
+  --amber: #ffb84d; /* something is missing */
+  --coral: #ff8a7a; /* failed */
+
+  --background: var(--room);
+  --foreground: var(--ink);
+  --card: var(--panel);
+  --card-foreground: var(--ink);
+  --popover: var(--raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--iris);
+  --primary-foreground: #ffffff;
+  --secondary: var(--raised);
+  --secondary-foreground: var(--ink);
+  --muted: var(--raised);
+  --muted-foreground: var(--soft);
+  --accent: #35405e;
+  --accent-foreground: var(--ink);
+  --destructive: #c8434a;
+  --border: var(--line);
+  --input: var(--edge);
+  --ring: var(--sky);
+}
+
+@theme inline {
+  --font-sans: "Archivo Variable", "Segoe UI", sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: var(--radius);
+  --radius-lg: 12px;
+
+  --color-room: var(--room);
+  --color-rail: var(--rail);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-well: var(--well);
+  --color-edge: var(--edge);
+  --color-sky: var(--sky);
+  --color-live: var(--mint);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-warm: var(--amber);
+  --color-fault: var(--coral);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--ink) 28%, transparent) transparent;
+  }
+  html {
+    font-size: 15px;
+  }
+  body {
+    @apply bg-room font-sans text-foreground antialiased;
+    font-variant-numeric: tabular-nums;
+    font-variant-ligatures: none;
+  }
+  h1 {
+    @apply text-3xl leading-tight;
+    font-weight: 750;
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+  }
+  h2 {
+    @apply font-semibold;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--iris);
+    color: #fff;
+  }
+}
+
+/* Names and headline figures use the wide cut of the same family. */
+.wide {
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+
+/* A project that's off is dimmed; one that's running has its lights on. */
+.cover {
+  transition: filter 0.6s ease;
+}
+.cover[data-lit="false"] {
+  filter: saturate(0.72) brightness(0.72);
+}
+:is(a, li):hover > .cover[data-lit="false"],
+.card:hover .cover[data-lit="false"] {
+  filter: saturate(0.9) brightness(0.88);
+}
+
+.light {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 99px;
+  background: var(--edge);
+}
+.light[data-is="live"] {
+  background: var(--mint);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--mint) 24%, transparent);
+}
+.light[data-is="moving"] {
+  background: var(--sky);
+  animation: breathe 1.2s ease-in-out infinite alternate;
+}
+.light[data-is="warm"] {
+  background: var(--amber);
+}
+.light[data-is="fault"] {
+  background: var(--coral);
+}
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+  }
+}
+
+/* Ports, commands and paths are code, so they read as code. */
+.code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  letter-spacing: 0;
+}
+
+/* Underlined words are the quiet actions. */
+.word {
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  border-radius: 3px;
+  outline: none;
+}
+.word:hover,
+.word[aria-current="true"] {
+  text-decoration-color: var(--sky);
+}
+.word:disabled {
+  color: var(--edge);
+  text-decoration: none;
+}
+.word:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+}
+
+.xterm {
+  padding: 0;
+  height: 100%;
+}
+.xterm .xterm-viewport {
+  background: transparent !important;
+  overflow: hidden !important; /* xterm draws its own scrollbar */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
